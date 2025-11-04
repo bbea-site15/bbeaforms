@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BBEA Teacher Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fee2e2;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #ef4444;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+    .logout {
+      background: white;
+      color: #ef4444;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .container {
+      padding: 20px;
+      flex: 1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    h2 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #444;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: white;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    a {
+      color: #ef4444;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      padding: 10px 0;
+      background: #fff5f5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BBEA Teacher Forms</h1>
+    <button class="logout" onclick="logout()">Logout</button>
+  </header>
+
+  <div class="container">
+    <h2>Available Google Forms</h2>
+    <ul id="formList"></ul>
+  </div>
+
+  <footer>Bronson and Brown English Academy • Teacher Access</footer>
+
+  <script>
+    const formsKey = "bbea_forms";
+
+    function loadForms() {
+      const stored = localStorage.getItem(formsKey);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function displayForms() {
+      const list = document.getElementById("formList");
+      list.innerHTML = "";
+      const forms = loadForms();
+
+      if (forms.length === 0) {
+        list.innerHTML = "<p>No forms available yet.</p>";
+        return;
+      }
+
+      forms.forEach((f) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div>
+            <strong>${f.title}</strong><br>
+            <a href="${f.link}" target="_blank">Open Form</a>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function logout() {
+      window.location.href = "login.html";
+    }
+
+    displayForms();
+  </script>
+</body>
+</html>
